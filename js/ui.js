@@ -1,51 +1,57 @@
-// arayüzden eleman çekme işlemini bir obje içerisinde yap
-
+// Arayüzden eleman çekme işlemini bir obje içerisinde yap
 const uiElements = {
-    menuList: document.querySelector("#menu-list"),
-    categoryButtons:document.querySelectorAll(".category-button"),
-    detailContainer: document.querySelector("#detail-container"),
+  menuList: document.querySelector("#menu-list"),
+  categoryButtons: document.querySelectorAll(".category-button"),
+  detailContainer: document.querySelector("#detail-container"),
 };
 
-// menu elemanı render edecek fonksiyon
-
+// Menu elemanı render edecek fonksiyon
 const renderMenuCard = (data) => {
-    //dışarıdan alınan datanın içerisindeki her elemanı dön ve bir html oluştur . oluşturulan bu htmli uiElemente içerisindeki menulist olarak belirle 
-    uiElements.menuList.innerHTML = data.map((item)=>`
-    <a href="/detail.html?id=${item.id}" class="col-md-6 col-lg-4 mb-4 text-decoration-none">
+  // Dışarıdan alınan data'nın içerisindeki her elemanı dön ve bir html oluştur.Oluşturulan bu html'i uiElements içerisindeki menuList'in Html'i olarak belirle
+  uiElements.menuList.innerHTML = data
+    .map(
+      (item) => `
+     <a href="/detail.html?id=${
+       item.id
+     }" class="col-md-6 col-lg-4 mb-4 text-decoration-none">
             <div class="card menu-card">
-              <!-- top -->
-               <div class="position-relative">
-              <img
-                src="${item.img}"
-                class="card-img-top"
-                alt="menu-ima ge"
-              />
-              <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 text-capitalize menu-card-badge">${item.category}</span>
-              <span class="badge bg-white text-success  position-absolute fw-bold top-0 end-0 m-3 px-3 py-2 menu-card-price">${item.price.toFixed(2)}</span>
+            
+              <div class="position-relative">
+                <img
+                  src="${item.img}"
+                  class="card-img-top"
+                  alt="menu-image"
+                />
+                <span
+                  class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 text-capitalize menu-card-badge"
+                  >${item.category}</span
+                >
+                <span
+                  class="badge bg-white text-success fw-bold position-absolute top-0 end-0 m-3 px-3 py-2 menu-card-price"
+                  >$${item.price.toFixed(2)}</span
+                >
+              </div>
+   
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success mb-2">${
+                  item.title
+                }</h5>
+              </div>
             </div>
-
-            <!-- body  -->
-
-            <div class="card-body">
-              <h5 class="card-title fw-bold text-success mb-2 ">${item.title}</h5>
-             
-            </div>
-          </div>
-        </div>`).join("")
-
-        // rendermenucard fonksiyonuna verilen data bir dizidir bu dizinin dönülmesi ile elde edilen elemansa yine bir dizidir. bu elde edilne dizi arayüze aktarıldığından elemanlar arasındaki ", " arayüzde bozulmaya sebep olur çünkü dizi eleman ları , ile ayrılır bu bpzulmayı düzeltmek içinse dizinin elemanları join metodu kullanarak boşluğa göre ayrılır.
+          </a>`
+    )
+    .join("");
+  // renderMenuCard fonksiyonuna verilen data bir dizidir.Bu dizinin dönülmesi ile elde edilen elemansa yine bir dizidir.Bu elde edilen dizi arayüze aktarıldığında elemanlar arasındaki "," arayüzde bozulmaya sebep olur çünkü dizi elemanları "," ile ayrılır.Bu bozulmayı düzeltmek içinse dizinin elemanları join metodu kullanarak boşluğa göre böleriz.
 };
 
-
-
-//detail containerin içeriğini dinamik şekilde renderlayacak fonksiyon
-
+// Detail Container'ın içeriğini dinamik şekilde renderlayacak fonksiyon
 const renderDetailPage = (product) => {
+  console.log(product);
 
-  //ui element içerisindeki detailcontainer oın htmlk içeriğini belirle 
+  // uiElement içerisindeki detailContainer'ın Html içeriğini belirle
 
   uiElements.detailContainer.innerHTML = `<section class="container my-5 shadow" style="max-width: 1100px">
-     
+        
         <div
           class="d-flex align-items-center justify-content-between mt-5 gap-2 py-3 px-2"
         >
@@ -60,7 +66,7 @@ const renderDetailPage = (product) => {
           </div>
         </div>
 
-      
+    
         <div class="row p-5 g-5 align-items-center">
           <div class="col-12 col-md-5 mb-4">
             <img
@@ -79,12 +85,12 @@ const renderDetailPage = (product) => {
               >
               <span
                 class="badge bg-light text-success fs-6 px-3 py-2 text-capitalize"
-                >Price: ${product.price.toFixed(2)}</span
+                >Price: $${product.price.toFixed(2)}</span
               >
             </div>
 
             <p class="lead text-muted mb-4">
-            ${product.desc}
+              ${product.desc}
             </p>
 
             <button class="btn btn-success shadow px-4 py-2 fw-semibold">
@@ -92,13 +98,13 @@ const renderDetailPage = (product) => {
             </button>
           </div>
         </div>
-      </section> `;
-}
+      </section>`;
+};
 
-//ürün bulunamadığında ürün bulunamadı içeriği render edecek fonksiyobn
-
+// Ürün bulunamadığında ürün bulunamadı içeriği render edecek fonksiyon
 const renderNotFound = () => {
-  uiElements.detailContainer.innerHTML = `<section class="container my-5" style="max-width:800px">
+  uiElements.detailContainer.innerHTML = `
+  <section class="container my-5" style="max-width:800px">
 
   <div class="text-center">
   
@@ -114,7 +120,7 @@ const renderNotFound = () => {
   </section>`;
 };
 
-  // Loader render edecek fonksiyon
+// Loader render edecek fonksiyon
 const renderLoader = () => {
   uiElements.menuList.innerHTML = `<div class="d-flex justify-content-center align-items-center w-100 py-5">
   <div class="spinner-border text-success" role="status">
@@ -123,7 +129,10 @@ const renderLoader = () => {
 </div>`;
 };
 
-
-
-
-export {uiElements , renderMenuCard , renderDetailPage , renderNotFound , renderLoader };
+export {
+  uiElements,
+  renderMenuCard,
+  renderDetailPage,
+  renderNotFound,
+  renderLoader,
+};

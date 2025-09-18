@@ -1,75 +1,69 @@
 import getMenu from "./api.js";
-import { renderDetailPage, renderLoader, renderMenuCard, renderNotFound, uiElements } from "./ui.js";
+import {
+  renderDetailPage,
+  renderLoader,
+  renderMenuCard,
+  renderNotFound,
+  uiElements,
+} from "./ui.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
-
-  //loaderi aktif et 
-
-  renderLoader();
-  // api isteği at
-  // hangi sayfada olduğumuza karar ver . eğer ana sayfadaysak buna göre işlmeler detay sayfasındaysak buna göre işlemler yapacağız
-
+  // Api isteği at
   const menuData = await getMenu();
 
+  // Hangi sayfada olduğumuza karar ver.Eğer ana sayfadaysak buna göre işlemler detay sayfasında ise buna göre işlemler yapacağız
   if (window.location.pathname.includes("/index.html")) {
-    renderMenuCard(menuData);
+    // Loader'ı render et
 
-    // uilements.categoryButtpns bir nodeList olduğundan buna addeventlistener ekleyemeyiz . bunun için nodelist içerisindeki her bir elemana teker teker erişipaddeventlistener ekleyeceğiz.
+    renderLoader();
 
+    setTimeout(() => {
+      // Menu elemanlarını dinamik şekilde render et
+      renderMenuCard(menuData);
+    }, 2000);
+
+    // uiElements.categoryButtons bir nodeList olduğundan buna addEventListener ekleyemeyiz.Bunun için nodeList içerisindeki her bir elemana teker teker erişip addEventListener ekleyeceğiz.
     uiElements.categoryButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        // butona tıklayınca buton idsine eriş
+        // butona tıklanınca butonun id'sine eriş ve bunu selectedCategory'e aktar
 
         const selectedCategory = button.id;
 
-        //menudata içerisindeki selectedcategory sahip elemanlara eriş
+        // menuData içerisindeki selectedCategory'e sahip elemanlara eriş
 
         const filtredMenu = menuData.filter(
           (item) => item.category == selectedCategory
         );
 
-        //filtrelenen ürünlere göre menuListesini renderla. eğer selectedcategory all a eşitse tüm ürünleri renderla ama selectedcategory all değeri haricinde bir değere eşitse o kategorideki ürünleri renderla
+        // Filtrelenen ürünlere göre menuListesini renderla.Eğer selectedCategory all'a eşitse tüm ürünleri renderla ama selectedCategory all değeri haricinde bir değere eşitse o kategorideki ürünleri renderla
 
         if (selectedCategory == "all") {
+          // selectedCategory all ise
           renderMenuCard(menuData);
         } else {
+          // selectedCategory all haricinde bir değere sahipse
           renderMenuCard(filtredMenu);
         }
-
-       
       });
     });
   } else {
-
-    //urldeki parametreye eriş 
-
-    //! urlsearchparams javascrip içserisinde yer alan bir classtır urle geçilen parametreleri kolay b,r şekilde yönetmemizi sağlar 
-
+    // Url'deki parametreye eriş
+    // ! URLSearchParams javascript içerisinde yer alan bir classtır.Url'e geçilen parametreleri kolay bir şekilde yönetmemizi sağlar.
     const params = new URLSearchParams(window.location.search);
 
-
-    //ürünün idsini bir değişkene aktar 
-
+    // Ürünün id'sini number veri  tipine dönüştür ve bir değişkene aktar
     const itemId = +params.get("id");
 
-    //menu data içerisinde itemide sahip elemanı bul 
-    const product =  menuData.find((item) => item.id == itemId  );
+    // menuData içerisinde itemId'e sahip elemanı bul
+    const product = menuData.find((item) => item.id == itemId);
 
-    //eğer product yoksa not-found sayfası renderla
-
+    // Eğer product yoksa not-found sayfası renderla
     if (!product) {
       renderNotFound();
     } else {
-      //bulunan producta göre arayüzü renderla
+      // Bulunan product'a göre arayüzü renderla
+
+      renderDetailPage(product);
     }
-
-    //Bulunan producta göre arayüzü renderla 
-
-    renderDetailPage(product);
-
   }
 });
- 
-
-
-
